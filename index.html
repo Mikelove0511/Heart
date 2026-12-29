@@ -78,6 +78,8 @@
 </head>
 <body>
 
+<audio id="bg-music" src="music.mp3" loop preload="auto"></audio>
+
 <div id="terminal">
   <div class="line" id="l1"><span class="sys">[system]</span> Initializing heart.PROTOCOL_V2.0...</div>
   <div class="line" id="l2"><span class="status">[status]</span> <span class="ready">READY</span></div>
@@ -109,6 +111,11 @@
   function startHeart() {
     if (started) return;
     started = true;
+
+    const audio = document.getElementById('bg-music');
+    audio.volume = 0.8;
+    audio.play().catch(() => {});
+
     document.getElementById('terminal').style.display = 'none';
     const container = document.getElementById('heart-container');
     container.style.display = 'flex';
